@@ -1,0 +1,25 @@
+// SCM pipeline: Jenkins checks out the repo itself before reading this file,
+// so no separate checkout stage is needed here.
+pipeline {
+    agent any
+
+    tools {
+        // name of the NodeJS installation in Manage Jenkins > Tools
+        nodejs 'nodejs'
+    }
+
+    stages {
+        stage('Install') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
+                sh 'npm install'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'npm test'
+            }
+        }
+    }
+}
